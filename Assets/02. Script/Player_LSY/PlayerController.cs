@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.GraphicsBuffer;
+//using static UnityEngine.GraphicsBuffer;
 
 public class PlayerController : MonoBehaviour
 {
@@ -54,27 +54,32 @@ public class PlayerController : MonoBehaviour
 
         Vector3 dir = lookForward * curMovementInput.y + lookRight * curMovementInput.x;
 
-        if (dir != Vector3.zero)
-        {
-            kittyTransform.forward = lookForward;
+        kittyTransform.forward = lookForward;
+        //kittyTransform.forward = dir;
+
+        transform.position += dir * moveSpeed * Time.deltaTime;
+
+        //if (dir != Vector3.zero)
+        //{
+        //    kittyTransform.forward = lookForward;
 
 
-            //kittyTransform.forward = dir; // 즉가회전
+        //    //kittyTransform.forward = dir; // 즉가회전
             
-            //Quaternion targetRotation = Quaternion.LookRotation(dir);
+        //    //Quaternion targetRotation = Quaternion.LookRotation(dir);
 
-            //// 서서히 회전 (slerp는 부드럽게, especially 뒤돌 때 자연스러움)
-            //kittyTransform.rotation = Quaternion.Slerp
-            //(
-            //    kittyTransform.rotation,
-            //    targetRotation,
-            //    5f * Time.deltaTime
-            //    //숫자 조정 가능 (작을수록 느리고, 클수록 빠름)
-            //);
+        //    //// 서서히 회전 (slerp는 부드럽게, especially 뒤돌 때 자연스러움)
+        //    //kittyTransform.rotation = Quaternion.Slerp
+        //    //(
+        //    //    kittyTransform.rotation,
+        //    //    targetRotation,
+        //    //    5f * Time.deltaTime
+        //    //    //숫자 조정 가능 (작을수록 느리고, 클수록 빠름)
+        //    //);
 
-            _rigidbody.MovePosition(_rigidbody.position + dir * moveSpeed * Time.fixedDeltaTime);
-            // 이동하는 코드
-        }
+        //    _rigidbody.MovePosition(_rigidbody.position + dir * moveSpeed * Time.fixedDeltaTime);
+        //    // 이동하는 코드
+        //}
         
         Debug.DrawRay(cameraContainer.position, new Vector3(cameraContainer.forward.x, 0f, cameraContainer.forward.z).normalized, Color.red);
     }

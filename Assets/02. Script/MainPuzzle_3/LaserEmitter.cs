@@ -1,40 +1,23 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+using LaserPuzzle;
 using UnityEngine;
 
 public class LaserEmitter : MonoBehaviour
 {
-    public float maxDistance = Game.Common.Constants.LASER_MAX_DISTANCE;
-    public LineRenderer lineRenderer;
-    public Transform laserStartPoint;
-    public Color laserColor = Color.red;
+    [SerializeField] private Color laserColor = Color.red;
+    [SerializeField] private float maxDistance = Game.Common.Constants.LASER_MAX_DISTANCE;
 
-    private void Update()
+    public Transform laserEmitMuzzle;
+
+    private LaserRaycaster raycaster;
+
+    private void Awake()
     {
-        FireLaser(laserStartPoint.position, laserStartPoint.forward);
+        raycaster = GetComponent<LaserRaycaster>();
     }
 
-    private void FireLaser(Vector3 startPos, Vector3 dir)
+    public void FireLaser()
     {
-        Vector3 currentPos = startPos;
-        Vector3 currentDir = dir;
-        lineRenderer.positionCount = 1;
-        lineRenderer.SetPosition(0, currentPos);
-
-        if (Physics.Raycast(currentPos, currentDir, out RaycastHit hit, maxDistance))
-        {
-            lineRenderer.positionCount++;
-            lineRenderer.SetPosition(lineRenderer.positionCount - 1, hit.point);
-            lineRenderer.startColor = laserColor;
-            lineRenderer.endColor = laserColor;
-
-            
-        }
-        else
-        {
-            lineRenderer.positionCount++;
-            lineRenderer.SetPosition(lineRenderer.positionCount - 1, currentPos + currentDir * maxDistance);
-        }
+        if (raycaster != null)
+            raycaster.CastLaser(laserEmitMuzzle.position, laserEmitMuzzle.forward, laserColor, maxDistance);
     }
 }

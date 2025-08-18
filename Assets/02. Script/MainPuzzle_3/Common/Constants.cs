@@ -7,6 +7,7 @@ namespace Game.Common
     public static class Constants
     {
         public const float LASER_MAX_DISTANCE = 50f;
+        public const float LASER_MAX_WIDTH = 0.5f;
     }
 
     /// <summary>

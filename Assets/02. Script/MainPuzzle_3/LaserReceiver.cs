@@ -8,16 +8,28 @@ public class LaserReceiver : MonoBehaviour, LaserPuzzle.ILaserInteractable
     [SerializeField] private bool isActive = false;
 
     private LaserPuzzleManager manager;
+    [SerializeField] private Material targetMaterial;
+    [SerializeField] private Material modelMaterial;
+
+    private void Awake()
+    {
+        MeshRenderer[] renderers = GetComponentsInChildren<MeshRenderer>();
+        targetMaterial = renderers[0].material;
+        modelMaterial = renderers[1].material;
+    }
 
     private void Start()
     {
         manager = transform.parent.GetComponent<LaserPuzzleManager>();
         manager.OnObjectChange += ResetState;
+
+        targetMaterial.color = color;
     }
 
     public void Activate()
     {
         isActive = true;
+        modelMaterial.color = color;
     }
 
     public void OnLaserHit(Game.Common.LaserHitInfo laserHitInfo)
@@ -32,6 +44,7 @@ public class LaserReceiver : MonoBehaviour, LaserPuzzle.ILaserInteractable
     private void ResetState()
     {
         isActive = false;
+        modelMaterial.color = Color.white;
     }
 
     public bool CheckActive() => isActive; 

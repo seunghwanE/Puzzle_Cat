@@ -24,9 +24,10 @@ public class LaserPuzzleManager : MonoBehaviour
         }
     }
 
-    private void RecalculateLaser()
+    public void RecalculateLaser()
     {
         OnObjectChange.Invoke();
+        //StartCoroutine(wait1f());
         FireAllLaser();
     }
 
@@ -49,4 +50,9 @@ public class LaserPuzzleManager : MonoBehaviour
         }
     }
 
+    IEnumerator wait1f()
+    {
+        yield return new WaitForSeconds(0.05f);
+        FireAllLaser();
+    }
 }

@@ -3,11 +3,27 @@ using LaserPuzzle;
 
 public class RotatableObject : MonoBehaviour, IInteractable
 {
-    protected bool canInteract = true;
+    protected LaserPuzzleManager manager;
 
-    public void OnClick()
+    protected bool canInteract = true;
+    protected LaserRaycaster raycaster;
+
+    private void Awake()
+    {
+        raycaster = GetComponent<LaserRaycaster>();
+    }
+
+    private void Start()
+    {
+        manager = transform.parent.GetComponent<LaserPuzzleManager>();
+    }
+
+    public virtual void OnClick()
     {
         if (canInteract)
+        {
             transform.Rotate(new Vector3(0f, 90f, 0f));
+            manager.RecalculateLaser();
+        }
     }
 }

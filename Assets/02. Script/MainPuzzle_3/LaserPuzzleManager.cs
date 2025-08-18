@@ -8,16 +8,12 @@ public class LaserPuzzleManager : MonoBehaviour
 {
     [SerializeField] private LaserEmitter[] emitters;
     [SerializeField] private LaserReceiver[] receivers;
-    [SerializeField] private LaserRaycaster[] raycasters;
 
     public event Action OnObjectChange;
 
     private void Start()
     {
-        foreach (LaserEmitter emitter in emitters)
-        {
-            emitter.FireLaser();
-        }
+        FireAllLaser();
     }
 
     private void Update()
@@ -28,13 +24,29 @@ public class LaserPuzzleManager : MonoBehaviour
         }
     }
 
-    public void RecalculateLaser()
+    private void RecalculateLaser()
     {
         OnObjectChange.Invoke();
+        FireAllLaser();
+    }
+
+    private void FireAllLaser()
+    {
+        foreach (LaserEmitter emitter in emitters)
+        {
+            emitter.FireLaser();
+        }
     }
 
     public void CheckCompletion()
     {
-
+        foreach(LaserReceiver receiver in receivers)
+        {
+            if(!receiver.CheckActive())
+            {
+                //하나라도 활성화 X
+            }
+        }
     }
+
 }

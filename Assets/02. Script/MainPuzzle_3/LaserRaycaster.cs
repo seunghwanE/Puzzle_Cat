@@ -1,5 +1,6 @@
 using Game.Common;
 using LaserPuzzle;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class LaserRaycaster : MonoBehaviour
@@ -11,6 +12,10 @@ public class LaserRaycaster : MonoBehaviour
     private void Awake()
     {
         lineRenderer = GetComponent<LineRenderer>();
+        if(lineRenderer == null)
+        {
+            lineRenderer =  transform.AddComponent<LineRenderer>();
+        }
     }
 
     private void Start()
@@ -37,10 +42,10 @@ public class LaserRaycaster : MonoBehaviour
             lineRenderer.positionCount++;
             lineRenderer.SetPosition(lineRenderer.positionCount - 1, hit.point);
 
-            ILaserInteractable interactable = hit.collider.GetComponent<ILaserInteractable>();
+            ILaserInteractable interactable = hit.collider.transform.parent.GetComponent<ILaserInteractable>();
             if (interactable != null)
             {
-                interactable.OnLaserHit(new LaserHitInfo(hit.point, currentDir, color));
+                interactable.OnLaserHit(new LaserHitInfo(hit.point, currentDir, hit.normal, color));
             }
         }
         else

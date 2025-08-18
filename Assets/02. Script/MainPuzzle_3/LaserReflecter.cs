@@ -1,18 +1,26 @@
-using System.Collections;
-using System.Collections.Generic;
+using Game.Common;
+using LaserPuzzle;
 using UnityEngine;
 
-public class LaserReflecter : MonoBehaviour
+public class LaserReflecter : MonoBehaviour, IInteractable, ILaserInteractable
 {
-    // Start is called before the first frame update
-    void Start()
+    private LaserRaycaster raycaster;
+
+    private void Awake()
     {
-        
+        raycaster = GetComponent<LaserRaycaster>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnClick()
     {
-        
+        // È¸Àü
+    }
+
+    public void OnLaserHit(LaserHitInfo laserHitInfo)
+    {
+        Debug.Log("hit");
+        Vector3 reflectDir = Vector3.Reflect(laserHitInfo.incomingDirection, laserHitInfo.hitNormal);
+        if(raycaster != null)
+            raycaster.CastLaser(transform.position, reflectDir, laserHitInfo.laserColor, Constants.LASER_MAX_DISTANCE);
     }
 }

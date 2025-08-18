@@ -33,4 +33,6 @@ public class LaserReceiver : MonoBehaviour, LaserPuzzle.ILaserInteractable
     {
         isActive = false;
     }
+
+    public bool CheckActive() => isActive; 
 }

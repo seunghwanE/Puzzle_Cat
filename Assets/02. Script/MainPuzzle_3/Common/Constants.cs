@@ -17,12 +17,14 @@ namespace Game.Common
     {
         public Vector3 hitPoint;
         public Vector3 incomingDirection;
+        public Vector3 hitNormal;
         public Color laserColor;
 
-        public LaserHitInfo(Vector3 point, Vector3 dir, Color color)
+        public LaserHitInfo(Vector3 point, Vector3 dir, Vector3 normal, Color color)
         {
             hitPoint = point;
             incomingDirection = dir;
+            hitNormal = normal;
             laserColor = color;
         }
     }

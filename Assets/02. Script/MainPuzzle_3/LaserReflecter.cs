@@ -2,18 +2,13 @@ using Game.Common;
 using LaserPuzzle;
 using UnityEngine;
 
-public class LaserReflecter : MonoBehaviour, IInteractable, ILaserInteractable
+public class LaserReflecter : RotatableObject, IInteractable, ILaserInteractable
 {
     private LaserRaycaster raycaster;
 
     private void Awake()
     {
         raycaster = GetComponent<LaserRaycaster>();
-    }
-
-    public void OnClick()
-    {
-        // È¸Àü
     }
 
     public void OnLaserHit(LaserHitInfo laserHitInfo)

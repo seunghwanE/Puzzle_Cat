@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ColoLens : MonoBehaviour
+public class LaserPuzzleInputManager : MonoBehaviour
 {
     // Start is called before the first frame update
     void Start()

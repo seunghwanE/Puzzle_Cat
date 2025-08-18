@@ -6,6 +6,7 @@ using UnityEngine;
 public class LaserRaycaster : MonoBehaviour
 {
     [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private Material baseMaterial;
 
     private LaserPuzzleManager manager;
 
@@ -16,6 +17,7 @@ public class LaserRaycaster : MonoBehaviour
         {
             lineRenderer =  transform.AddComponent<LineRenderer>();
         }
+        lineRenderer.material = baseMaterial;
     }
 
     private void Start()

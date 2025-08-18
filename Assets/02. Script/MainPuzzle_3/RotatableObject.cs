@@ -23,17 +23,12 @@ public class RotatableObject : MonoBehaviour, IInteractable
     {
         if (canInteract)
         {
-            // È¸Àü µ¿±âÈ­ ¹®Á¦ ÀÖÀ½
+            // íšŒì „ ë™ê¸°í™” ë¬¸ì œ ìˆìŒ
             transform.Rotate(new Vector3(0f, 90f, 0f));
             //Physics.SyncTransforms();
             //manager.RecalculateLaser();
-            StartCoroutine(DelayRecalculate());
+            manager.RecalculateLaser();
         }
     }
 
-    private IEnumerator DelayRecalculate()
-    {
-        yield return new WaitForSeconds(0.02f);
-        manager.RecalculateLaser();
-    }
 }

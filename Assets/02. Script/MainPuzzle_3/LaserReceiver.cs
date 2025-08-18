@@ -30,6 +30,7 @@ public class LaserReceiver : MonoBehaviour, LaserPuzzle.ILaserInteractable
     {
         isActive = true;
         modelMaterial.color = color;
+        manager.CheckCompletion();
     }
 
     public void OnLaserHit(Game.Common.LaserHitInfo laserHitInfo)

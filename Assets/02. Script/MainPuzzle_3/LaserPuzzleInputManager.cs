@@ -14,6 +14,7 @@ public class LaserPuzzleInputManager : MonoBehaviour
     {
         cam = Camera.main;
         input = GetComponent<PlayerInput>();
+        ActiveInput();
     }
 
     public void OnClick(InputAction.CallbackContext context)

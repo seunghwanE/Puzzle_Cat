@@ -9,6 +9,7 @@ public class LaserPuzzleManager : MonoBehaviour
     [SerializeField] private LaserEmitter[] emitters;
     [SerializeField] private LaserReceiver[] receivers;
 
+    // ì˜¤ë¸Œì íŠ¸ ìƒíƒœê°€ ë³€í–ˆì„ ë•Œ ë°œìƒì‹œí‚¬ ì´ë²¤íŠ¸
     public event Action OnObjectChange;
 
     private void Start()
@@ -16,12 +17,6 @@ public class LaserPuzzleManager : MonoBehaviour
         emitters = GetComponentsInChildren<LaserEmitter>();
         receivers = GetComponentsInChildren<LaserReceiver>();
 
-        FireAllLaser();
-    }
-
-    public void RecalculateLaser()
-    {
-        OnObjectChange.Invoke();
         FireAllLaser();
     }
 
@@ -33,19 +28,31 @@ public class LaserPuzzleManager : MonoBehaviour
         }
     }
 
+    public void RecalculateLaser()
+    {
+        StartCoroutine(DelayRecalculate());
+    }
+
+    private IEnumerator DelayRecalculate()
+    {
+        yield return new WaitForSeconds(0.02f);
+        OnObjectChange.Invoke();
+        FireAllLaser();
+    }
+
     public void CheckCompletion()
     {
         foreach(LaserReceiver receiver in receivers)
         {
             if(!receiver.CheckActive())
             {
-                //ÇÏ³ª¶óµµ È°¼ºÈ­ X
+                //í•˜ë‚˜ë¼ë„ í™œì„±í™” X
                 return;
             }
         }
 
         Debug.Log("Puzzle Clear");
-        // ÆÛÁñ Å¬¸®¾î
-        // Å¬¸®¾îÇß´Ù´Â Á¤º¸¸¦ ³Ñ±è?
+        // í¼ì¦ í´ë¦¬ì–´
+        // í´ë¦¬ì–´ ì²˜ë¦¬ëŠ” ì—¬ê¸°ì„œ
     }
 }

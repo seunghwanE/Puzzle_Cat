@@ -1,5 +1,6 @@
 using UnityEngine;
 using LaserPuzzle;
+using System.Collections;
 
 public class RotatableObject : MonoBehaviour, IInteractable
 {
@@ -23,7 +24,15 @@ public class RotatableObject : MonoBehaviour, IInteractable
         if (canInteract)
         {
             transform.Rotate(new Vector3(0f, 90f, 0f));
-            manager.RecalculateLaser();
+            //Physics.SyncTransforms();
+            //manager.RecalculateLaser();
+            StartCoroutine(DelayRecalculate());
         }
+    }
+
+    private IEnumerator DelayRecalculate()
+    {
+        yield return new WaitForSeconds(0.02f);
+        manager.RecalculateLaser();
     }
 }

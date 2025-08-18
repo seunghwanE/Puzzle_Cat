@@ -13,21 +13,15 @@ public class LaserPuzzleManager : MonoBehaviour
 
     private void Start()
     {
-        FireAllLaser();
-    }
+        emitters = GetComponentsInChildren<LaserEmitter>();
+        receivers = GetComponentsInChildren<LaserReceiver>();
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            RecalculateLaser();
-        }
+        FireAllLaser();
     }
 
     public void RecalculateLaser()
     {
         OnObjectChange.Invoke();
-        //StartCoroutine(wait1f());
         FireAllLaser();
     }
 
@@ -46,13 +40,12 @@ public class LaserPuzzleManager : MonoBehaviour
             if(!receiver.CheckActive())
             {
                 //하나라도 활성화 X
+                return;
             }
         }
-    }
 
-    IEnumerator wait1f()
-    {
-        yield return new WaitForSeconds(0.05f);
-        FireAllLaser();
+        Debug.Log("Puzzle Clear");
+        // 퍼즐 클리어
+        // 클리어했다는 정보를 넘김?
     }
 }

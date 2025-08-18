@@ -8,6 +8,8 @@ public class LaserRaycaster : MonoBehaviour
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private Material baseMaterial;
 
+    public bool isRayCasting = false;
+
     private LaserPuzzleManager manager;
 
     private void Awake()
@@ -29,6 +31,9 @@ public class LaserRaycaster : MonoBehaviour
 
     public void CastLaser(Vector3 origin, Vector3 direction, Color color, float maxDistance)
     {
+        if (isRayCasting) return;
+        isRayCasting = true;
+
         lineRenderer.positionCount = 1;
         lineRenderer.SetPosition(0, origin);
         lineRenderer.startColor = color;
@@ -60,5 +65,6 @@ public class LaserRaycaster : MonoBehaviour
     public void ClearLaser()
     {
         lineRenderer.positionCount = 0;
+        isRayCasting = false;
     }
 }

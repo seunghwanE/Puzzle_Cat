@@ -17,6 +17,7 @@ public class ColorLens : MonoBehaviour, ILaserInteractable
 
     private void Start()
     {
+        color.a = 1f;
         material.color = color;
     }
 

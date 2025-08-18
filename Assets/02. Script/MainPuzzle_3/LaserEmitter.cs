@@ -15,6 +15,11 @@ public class LaserEmitter : MonoBehaviour
         raycaster = GetComponent<LaserRaycaster>();
     }
 
+    private void Start()
+    {
+        laserColor.a = 1f;
+    }
+
     public void FireLaser()
     {
         if (raycaster != null)

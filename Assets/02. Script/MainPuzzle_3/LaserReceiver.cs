@@ -34,7 +34,6 @@ public class LaserReceiver : MonoBehaviour, LaserPuzzle.ILaserInteractable
 
     public void OnLaserHit(Game.Common.LaserHitInfo laserHitInfo)
     {
-        Debug.Log("Hit");
         if(laserHitInfo.laserColor == color)
         {
             Activate();

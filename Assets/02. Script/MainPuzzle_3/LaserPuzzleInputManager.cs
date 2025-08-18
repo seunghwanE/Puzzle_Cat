@@ -28,7 +28,6 @@ public class LaserPuzzleInputManager : MonoBehaviour
             if(hit.collider != null)
             {
                 IInteractable interactable = hit.collider.transform.parent.GetComponent<IInteractable>();
-                Debug.Log(interactable);
                 interactable?.OnClick();
             }
         }
